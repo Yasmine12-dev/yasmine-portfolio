@@ -1,0 +1,136 @@
+// Floating bottom tab bar for phones. js/navigation.js builds it from the
+// links already in the header, so the labels follow the page language.
+.tabbar {
+  display: none;
+}
+
+@include md {
+  // The top bar keeps only the logo, language and theme; links move down.
+  .nav nav,
+  .nav .burger {
+    display: none;
+  }
+
+  // Leave room so the bar never covers the footer.
+  body {
+    padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .tabbar {
+    display: block;
+    position: fixed;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    z-index: 30;
+    max-width: 26rem;
+    margin-inline: auto;
+    background: #fff;
+    border: 1px solid $line;
+    border-radius: 20px;
+    box-shadow: 0 10px 28px $shadow;
+
+    ul {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+      margin: 0;
+      padding: 0.5rem 0.4rem;
+    }
+
+    li {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+
+    a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2rem;
+      min-width: 3.5rem;
+      padding: 0.2rem 0.25rem;
+      border-radius: 12px;
+      color: $muted;
+      font-size: 0.6875rem;
+      font-weight: 500;
+      line-height: 1.1;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: color 0.15s, transform 0.15s;
+
+      &:active {
+        transform: scale(0.94);
+      }
+
+      &:focus-visible {
+        outline: 2px solid $accent;
+        outline-offset: 2px;
+      }
+
+      &[aria-current] {
+        color: $ink;
+        font-weight: 600;
+
+        svg {
+          fill: currentColor;
+        }
+      }
+    }
+
+    svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    // The round call-to-action in the middle (Contact).
+    .tabbar__main {
+      width: 3.25rem;
+      height: 3.25rem;
+      min-width: 0;
+      padding: 0;
+      justify-content: center;
+      border-radius: 50%;
+      background: $accent;
+      color: $on-accent;
+
+      &[aria-current] {
+        color: $on-accent;
+        box-shadow: 0 0 0 4px $focus-ring;
+
+        svg {
+          fill: none;
+        }
+      }
+
+      &:focus-visible {
+        outline-color: $ink;
+      }
+
+      svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      .tabbar__label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+    }
+  }
+
+  [data-theme=dark] .tabbar {
+    background: $surface;
+    border-color: $line-strong;
+  }
+}
